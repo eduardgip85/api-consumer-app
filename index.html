@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Consumer App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Consumidor d'API: Posts</h1>
+
+      <section class="controls" aria-label="Controls de consulta">
+        <label for="apiSelector" class="sr-only">Selecciona mètode</label>
+        <select id="apiSelector">
+          <option value="fetch">Utilitza Fetch</option>
+          <option value="axios">Utilitza Axios</option>
+        </select>
+
+        <label for="searchInput" class="sr-only">Cerca</label>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cerca per títol o contingut..."
+        />
+
+        <button id="fetchButton">Obtenir Dades</button>
+      </section>
+    </header>
+
+    <main>
+      <div id="loading" class="hidden" aria-live="polite">Carregant dades...</div>
+      <div id="error" class="hidden" aria-live="assertive"></div>
+
+      <section id="results" aria-label="Resultats de l'API"></section>
+      <section id="pagination" class="pagination" aria-label="Paginació"></section>
+    </main>
+  </div>
+
+  <!-- Axios via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
